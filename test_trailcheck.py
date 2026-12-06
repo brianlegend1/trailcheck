@@ -5,6 +5,14 @@ from trailcheck import issues
 
 
 class Links(unittest.TestCase):
+    def test_empty_and_incomplete_links(self):
+        self.assertEqual(self.check("[empty](<>) [bad](missing guide.md) [unfinished](file "), [])
+
+    def test_title_and_spaces(self):
+        found = self.check('[docs](<missing guide.md> "Read this") [more](more.md "More")')
+        self.assertEqual([item.split("missing ", 1)[1] for item in found],
+                         ["missing guide.md", "more.md"])
+
     def check(self, body):
         with TemporaryDirectory() as folder:
             doc = Path(folder) / "my file.md"

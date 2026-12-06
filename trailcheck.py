@@ -17,9 +17,12 @@ def issues(doc):
             fence = opening[1]
             continue
         line = re.sub(r"`[^`]*`", "", line)
-        for match in re.finditer(r"\]\(\s*(?:<([^>]+)>|([^\s()]+))(?=[\s)])", line):
+        for match in re.finditer(
+            r'\]\(\s*(?:<([^>]*)>|([^\s()<>]+))'
+            r"""(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?\s*\)""", line
+        ):
             raw = match[1] or match[2]
-            if raw.startswith(("/", "\\")):
+            if not raw or raw.startswith(("/", "\\")):
                 continue
             try:
                 url = urlsplit(raw)
